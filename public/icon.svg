@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Red Huehuetéotl">
+  <rect width="512" height="512" rx="96" fill="#143326"/>
+  <circle cx="256" cy="256" r="196" fill="#F8F9F7" fill-opacity="0.1" stroke="#D1FAE5" stroke-width="10"/>
+  <path d="M256 108c-62 0-112 46-112 104 0 40 24 75 58 92v74h108v-74c34-17 58-52 58-92 0-58-50-104-112-104z" fill="#34D399" fill-opacity="0.22" stroke="#A7F3D0" stroke-width="12"/>
+  <circle cx="256" cy="224" r="46" fill="#FDE68A"/>
+  <path d="M188 338c0-36 30-62 68-62s68 26 68 62" fill="none" stroke="#F8F9F7" stroke-width="18" stroke-linecap="round"/>
+  <path d="M210 388h92" stroke="#D97706" stroke-width="14" stroke-linecap="round"/>
+</svg>

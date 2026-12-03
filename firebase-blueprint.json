@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public accessibility preferences and active circle pointer without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "roleId": { "type": "integer" },
+        "roleName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "activeCircleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mfaEnabled": { "type": "boolean" },
+        "voiceEnabled": { "type": "boolean" },
+        "highContrast": { "type": "boolean" },
+        "fontScale": { "type": "string", "enum": ["normal", "large", "xlarge"] },
+        "registrationCompleted": { "type": "boolean" },
+        "photoDataUrl": { "type": "string", "maxLength": 220000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "roleId", "roleName", "activeCircleId", "mfaEnabled", "voiceEnabled", "highContrast", "fontScale", "registrationCompleted", "photoDataUrl", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for user contact, neighborhood, and MFA metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 200 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "emergencyNotes": { "type": "string", "maxLength": 300 },
+        "mfaMethod": { "type": "string", "enum": ["totp", "sms_otp", "none"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "whatsapp", "address", "neighborhood", "emergencyNotes", "mfaMethod", "createdAt", "updatedAt"]
+    },
+    "CareCircle": {
+      "title": "CareCircle",
+      "description": "Root care circle connecting Adulto Mayor (1) with Familiar A (2), Familiar B (3), Vecinos (4), and Voluntarios (5).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "elderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "zone": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "elderName", "zone", "ownerUid", "memberUids", "inviteCode", "createdAt", "updatedAt"]
+    },
+    "CircleMember": {
+      "title": "CircleMember",
+      "description": "Member role assignment and notification preferences within a care circle.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "roleId": { "type": "integer" },
+        "roleLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "notifyPush": { "type": "boolean" },
+        "notifySms": { "type": "boolean" },
+        "notifyWhatsapp": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "photoDataUrl": { "type": "string", "maxLength": 220000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ownerUid", "memberUids", "roleId", "roleLabel", "displayName", "notifyPush", "notifySms", "notifyWhatsapp", "status", "photoDataUrl", "createdAt", "updatedAt"]
+    },
+    "CareAlert": {
+      "title": "CareAlert",
+      "description": "Color-coded alert (red 10m, yellow 3h, green 8/12/24h, blue local events, gray 7d visit reminder).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "color": { "type": "string", "enum": ["red", "yellow", "green", "blue", "gray"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "senderRoleId": { "type": "integer" },
+        "targetRoleIds": { "type": "array" },
+        "cadenceLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "cadenceMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "acknowledged", "resolved"] },
+        "acknowledgedByName": { "type": "string", "maxLength": 80 },
+        "externalDispatched": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "authorUid", "memberUids", "color", "title", "description", "senderRoleId", "targetRoleIds", "cadenceLabel", "cadenceMinutes", "status", "acknowledgedByName", "externalDispatched", "createdAt", "updatedAt"]
+    },
+    "CareMessage": {
+      "title": "CareMessage",
+      "description": "Real-time message across roles 1 to 5 and external channels.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "senderRoleId": { "type": "integer" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "recipientRoleId": { "type": "integer" },
+        "channel": { "type": "string", "enum": ["app", "voice_note", "sms", "whatsapp", "push"] },
+        "priority": { "type": "string", "enum": ["normal", "urgent"] },
+        "category": { "type": "string", "enum": ["saludo", "salud", "visita", "emergencia", "evento"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "readByElder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "authorUid", "memberUids", "senderRoleId", "senderName", "recipientRoleId", "channel", "priority", "category", "body", "readByElder", "createdAt", "updatedAt"]
+    },
+    "CareVisit": {
+      "title": "CareVisit",
+      "description": "Structured visit form for scheduling and tracking visits to Adulto Mayor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "visitorRoleId": { "type": "integer" },
+        "visitorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "visitType": { "type": "string", "enum": ["familiar", "vecinal", "voluntariado", "medica"] },
+        "scheduledDate": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "scheduledTime": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "durationMinutes": { "type": "integer" },
+        "location": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "purpose": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "companionsCount": { "type": "integer" },
+        "needsChecklist": { "type": "string", "maxLength": 300 },
+        "reminderHoursBefore": { "type": "integer" },
+        "status": { "type": "string", "enum": ["scheduled", "in_progress", "completed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "authorUid", "memberUids", "visitorRoleId", "visitorName", "visitType", "scheduledDate", "scheduledTime", "durationMinutes", "location", "purpose", "companionsCount", "needsChecklist", "reminderHoursBefore", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "CareMeeting": {
+      "title": "CareMeeting",
+      "description": "Structured encounter and voice/video call coordination form.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "hostRoleId": { "type": "integer" },
+        "hostName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "modality": { "type": "string", "enum": ["video", "voice", "in_person"] },
+        "participantRoles": { "type": "array" },
+        "scheduledDate": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "scheduledTime": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "agenda": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "accessibilityAssist": { "type": "string", "maxLength": 200 },
+        "roomCode": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["scheduled", "active", "ended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "authorUid", "memberUids", "hostRoleId", "hostName", "title", "modality", "participantRoles", "scheduledDate", "scheduledTime", "agenda", "accessibilityAssist", "roomCode", "status", "createdAt", "updatedAt"]
+    },
+    "CulturalEvent": {
+      "title": "CulturalEvent",
+      "description": "Local cultural and artistic events in the elder's neighborhood for blue alerts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["danza", "musica", "taller", "teatro", "exposicion"] },
+        "zone": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "venue": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "eventDate": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "eventTime": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "accessibilityInfo": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "imageKey": { "type": "string", "maxLength": 60 },
+        "rsvpStatus": { "type": "string", "enum": ["pending", "attending", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "authorUid", "memberUids", "title", "category", "zone", "venue", "eventDate", "eventTime", "accessibilityInfo", "description", "imageKey", "rsvpStatus", "createdAt", "updatedAt"]
+    },
+    "CircleInvite": {
+      "title": "CircleInvite",
+      "description": "Secret invite token mapping to a Care Circle ID for multi-device onboarding.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 24, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "circleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "circleName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "circleId", "ownerUid", "circleName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public accessibility settings and active circle pointer."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII and contact data strictly isolated to the account owner."
+    },
+    "/circles/{circleId}": {
+      "schema": { "$ref": "#/entities/CareCircle" },
+      "description": "Parent Care Circle document coordinating roles 1 through 5."
+    },
+    "/circleInvites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/CircleInvite" },
+      "description": "Direct lookup token allowing invited family/neighbors/volunteers to join a circle."
+    },
+    "/circles/{circleId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/CircleMember" },
+      "description": "Members belonging to a Care Circle."
+    },
+    "/circles/{circleId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/CareAlert" },
+      "description": "Real-time color-coded alerts (red, yellow, green, blue, gray)."
+    },
+    "/circles/{circleId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CareMessage" },
+      "description": "Real-time messages across the 5 circle roles and external dispatch channels."
+    },
+    "/circles/{circleId}/visits/{visitId}": {
+      "schema": { "$ref": "#/entities/CareVisit" },
+      "description": "Scheduled and completed visits to Adulto Mayor."
+    },
+    "/circles/{circleId}/meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/CareMeeting" },
+      "description": "Scheduled encounters, voice calls, and video calls."
+    },
+    "/circles/{circleId}/culturalEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/CulturalEvent" },
+      "description": "Local cultural and artistic events in the elder's zone."
+    }
+  }
+}

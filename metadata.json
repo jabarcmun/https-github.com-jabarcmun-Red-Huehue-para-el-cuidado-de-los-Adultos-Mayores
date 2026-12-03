@@ -1,0 +1,11 @@
+{
+  "name": "Remix Red Huehuetl",
+  "description": "Red de cuidado comunitario, alertas inteligentes, videollamadas y acompañamiento para el adulto mayor con interfaz de alto contraste y soporte por voz.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
